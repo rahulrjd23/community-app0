@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { --font-sans: Inter; --font-display: Inter; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { @apply bg-cream text-ink antialiased dark:bg-[#101712] dark:text-[#edf4ef]; }
+a, button, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+button, a { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-moss focus-visible:ring-offset-2; }
+.card { @apply rounded-2xl border border-black/[0.06] bg-white shadow-card dark:border-white/10 dark:bg-[#18221b]; }
+.input { @apply w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm outline-none transition focus:border-moss focus:ring-2 focus:ring-moss/10 dark:border-white/10 dark:bg-white/5; }
+.btn-primary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-moss px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#185840] disabled:cursor-not-allowed disabled:opacity-50; }
+.btn-secondary { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-black/[0.05] px-4 py-2.5 text-sm font-semibold transition hover:bg-black/[0.08] dark:bg-white/10 dark:hover:bg-white/15; }
+.menu-item { @apply flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-black/5 dark:hover:bg-white/10; }
+.skeleton { @apply relative overflow-hidden bg-black/[0.06] dark:bg-white/10; }
+.skeleton::after { content: ""; @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/60 to-transparent dark:via-white/10; }

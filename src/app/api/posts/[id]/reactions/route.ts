@@ -1,0 +1,6 @@
+import { NextRequest,NextResponse } from "next/server";
+import { z } from "zod";
+import { requireUser } from "@/lib/auth";
+import { apiError,sameOrigin } from "@/lib/api";
+import { prisma } from "@/lib/prisma";
+export async function PUT(request:NextRequest,{params}:{params:Promise<{id:string}>}){try{if(!sameOrigin(request))return NextResponse.json({error:"Invalid origin"},{status:403});const user=await requireUser(),{id:postId}=await params;const {type}=z.object({type:z.enum(["LIKE","LOVE","HAHA","WOW","SAD","ANGRY"])}).parse(await request.json());const post=await prisma.post.findFirst({where:{id:postId,deletedAt:null}});if(!post)return NextResponse.json({error:"Post not found"},{status:404});const result=await prisma.$transaction(async tx=>{const old=await tx.reaction.findUnique({where:{userId_postId:{userId:user.id,postId}}});if(old?.type===type){await tx.reaction.delete({where:{id:old.id}});return null}if(old){await tx.reaction.update({where:{id:old.id},data:{type}});return type}await tx.reaction.create({data:{userId:user.id,postId,type}});if(post.authorId!==user.id)await tx.notification.create({data:{recipientId:post.authorId,actorId:user.id,type:"REACTION",entityId:postId}});return type});return NextResponse.json({viewerReaction:result})}catch(e){return apiError(e)}}

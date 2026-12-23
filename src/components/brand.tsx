@@ -1,0 +1,2 @@
+import Link from "next/link";
+export function Brand({compact=false}:{compact?:boolean}) { return <Link href="/" className="inline-flex items-center gap-2.5 rounded-lg" aria-label="Kinora home"><span className="grid h-9 w-9 place-items-center rounded-xl bg-moss font-display text-xl font-black text-white">k<span className="text-coral">.</span></span>{!compact&&<span className="font-display text-xl font-extrabold tracking-tight">kinora</span>}</Link>; }
